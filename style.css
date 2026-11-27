@@ -48,6 +48,23 @@ body {
     }
 }
 
+/* Musiqa tugmasi */
+.music-btn {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid #d4af37;
+    background: rgba(19, 59, 46, 0.9);
+    color: #f3d06b;
+    font-size: 1.1rem;
+    cursor: pointer;
+    z-index: 200;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
 /* --- 3D KONVERT QISMI --- */
 .envelope-screen {
     position: fixed;

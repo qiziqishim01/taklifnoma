@@ -2,6 +2,14 @@ const openBtn = document.getElementById('openBtn');
 const envelope = document.getElementById('envelope');
 const envelopeScreen = document.getElementById('envelopeScreen');
 const invitationContent = document.getElementById('invitationContent');
+const bgMusic = document.getElementById('bgMusic');
+const musicBtn = document.getElementById('musicBtn');
+let isPlaying = false;
+
+function updateMusicBtn() {
+    if (!musicBtn) return;
+    musicBtn.innerText = isPlaying ? '🎵' : '🔇';
+}
 
 // 1. Oltin uchqunlarni yaratish
 function createSparkles() {
@@ -18,15 +26,36 @@ function createSparkles() {
 }
 createSparkles();
 
-// 2. Konvertni ochish animatsiyasi
+// 2. Konvertni ochish animatsiyasi va musiqa
 if (openBtn) {
     openBtn.addEventListener('click', () => {
         envelope.classList.add('open');
+
+        if (bgMusic) {
+            bgMusic.volume = 0.5;
+            bgMusic.play().then(() => {
+                isPlaying = true;
+                updateMusicBtn();
+            }).catch(() => {});
+        }
 
         setTimeout(() => {
             envelopeScreen.classList.add('hidden');
             invitationContent.classList.add('visible');
         }, 1400);
+    });
+}
+
+if (musicBtn && bgMusic) {
+    musicBtn.addEventListener('click', () => {
+        if (isPlaying) {
+            bgMusic.pause();
+            isPlaying = false;
+        } else {
+            bgMusic.play().catch(() => {});
+            isPlaying = true;
+        }
+        updateMusicBtn();
     });
 }
 
