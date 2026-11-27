@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nikoh To'yi Taklifnomasi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Uchib yuruvchi oltin uchqunlar -->
+    <div id="particles"></div>
+
+    <!-- 1-EKRAN: 3D KONVERT -->
+    <div class="envelope-screen" id="envelopeScreen">
+        <div class="envelope-wrapper">
+            <div class="envelope" id="envelope">
+                <div class="flap"></div>
+                <div class="pocket"></div>
+                <div class="letter-preview">
+                    <p>Sizni taklif etamiz...</p>
+                </div>
+                <button type="button" class="wax-seal" id="openBtn">
+                    <span>Ochish</span>
+                </button>
+            </div>
+        </div>
+        <p class="hint-text">Taklifnomani ochish uchun muhrni bosing</p>
+    </div>
+
+    <!-- 2-EKRAN: ASOSIY TAKLIFNOMA -->
+    <main class="invitation-content" id="invitationContent">
+        <div class="card">
+            <p class="subtitle">ASSALOMU ALAYKUM!</p>
+            <h1 class="names">Azizbek & Malika</h1>
+            <p class="invite-text">
+                Hayotimizning eng baxtli va unutilmas kunida sizni aziz mehmonimiz sifatida 
+                nikoh oqshomimizga taklif etamiz!
+            </p>
+
+            <div class="divider">✦</div>
+
+            <!-- Sana va Vaqt -->
+            <div class="details">
+                <div class="detail-item">
+                    <span class="label">SANA</span>
+                    <span class="value">25-Dekabr, 2026</span>
+                </div>
+                <div class="detail-item">
+                    <span class="label">SOAT</span>
+                    <span class="value">18:00 da</span>
+                </div>
+            </div>
+
+            <!-- Teskari sanoq (Countdown) -->
+            <div class="countdown">
+                <div class="time-box"><span id="days">00</span><small>Kun</small></div>
+                <div class="time-box"><span id="hours">00</span><small>Soat</small></div>
+                <div class="time-box"><span id="minutes">00</span><small>Daqiqa</small></div>
+                <div class="time-box"><span id="seconds">00</span><small>Soniya</small></div>
+            </div>
+
+            <!-- Manzil -->
+            <div class="location">
+                <h3 id="locTitle">"Yakkasaroy" Tantanalar Saroyi</h3>
+                <p id="locAddress">Toshkent sh., Shota Rustaveli ko'chasi, 45-uy</p>
+                <a id="locMapLink" href="https://maps.google.com" target="_blank" class="map-btn">📍 Xaritada ko'rish</a>
+            </div>
+
+            <!-- Telefondan manzilni tahrirlash tugmasi -->
+            <button type="button" id="editLocBtn" class="edit-toggle-btn">⚙️ Manzilni sozlash</button>
+        </div>
+    </main>
+
+    <!-- TELEFONDAN MANZILNI O'ZGARTIRISH OYNASI -->
+    <div class="modal-overlay" id="editModal">
+        <div class="modal-box">
+            <h3>Manzilni o'zgartirish</h3>
+            <p class="modal-desc">Yangi manzilni kiriting va tayyor havolani nusxalab mehmonlarga yuboring:</p>
+            
+            <label>Restoran / Joy nomi:</label>
+            <input type="text" id="inputTitle" placeholder='Masalan: "Versal" to‘yxonasi'>
+
+            <label>To'liq manzil (mo'ljal):</label>
+            <input type="text" id="inputAddress" placeholder="Masalan: Chilonzor tumani, 12-kvartal">
+
+            <label>Xarita havolasi (Google yoki Yandex Maps):</label>
+            <input type="url" id="inputMapUrl" placeholder="https://maps.google.com/...">
+
+            <div class="modal-actions">
+                <button type="button" id="saveAndCopyBtn" class="save-btn">✅ Saqlash va Havolani nusxalash</button>
+                <button type="button" id="closeModalBtn" class="cancel-btn">Yopish</button>
+            </div>
+            <p id="copyStatus" class="copy-status"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

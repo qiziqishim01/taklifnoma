@@ -1,0 +1,446 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: radial-gradient(circle at center, #133b2e 0%, #071913 100%);
+    color: #fdfbf7;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Uchib yuruvchi oltin uchqunlar */
+#particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 150;
+    overflow: hidden;
+}
+
+.sparkle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: radial-gradient(circle, #ffe89e, #d4af37);
+    border-radius: 50%;
+    box-shadow: 0 0 8px #f3d06b;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(105vh) scale(0.5);
+        opacity: 0;
+    }
+    20% {
+        opacity: 1;
+    }
+    80% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-10vh) scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* --- 3D KONVERT QISMI --- */
+.envelope-screen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    background: radial-gradient(circle at center, #133b2e 0%, #071913 100%);
+    transition: opacity 1s ease, visibility 1s ease, transform 1s ease;
+}
+
+.envelope-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.1);
+    pointer-events: none;
+}
+
+.envelope-wrapper {
+    perspective: 1200px;
+}
+
+.envelope {
+    position: relative;
+    width: 320px;
+    height: 220px;
+    background: #1a4d3c;
+    border-radius: 8px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(212, 175, 55, 0.5);
+    animation: gentleFloat 3s ease-in-out infinite;
+}
+
+@keyframes gentleFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+}
+
+.envelope.open {
+    animation: none;
+}
+
+/* Konvertning ichidagi xat */
+.letter-preview {
+    position: absolute;
+    bottom: 10px;
+    left: 15px;
+    right: 15px;
+    height: 190px;
+    background: #fdfbf7;
+    color: #133b2e;
+    border-radius: 6px;
+    border: 1px solid #d4af37;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.25rem;
+    transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1) 0.4s;
+    z-index: 2;
+}
+
+/* Konvertning old cho'ntagi */
+.pocket {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #164435 0%, #0f3025 100%);
+    clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+    border-radius: 0 0 8px 8px;
+    z-index: 3;
+}
+
+/* Konvertning tepa qopqog'i (3D ochiluvchi qism) */
+.flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 130px;
+    background: linear-gradient(180deg, #236650 0%, #143d30 100%);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 4;
+}
+
+/* Oltin muhr tugmasi */
+.wax-seal {
+    position: absolute;
+    top: 52%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #f3d06b, #b8860b);
+    border: 3px solid #ffe89e;
+    color: #2b1d02;
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    z-index: 5;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    animation: pulse 2s infinite;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.wax-seal:hover {
+    transform: translate(-50%, -50%) scale(1.08);
+}
+
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); }
+    50% { box-shadow: 0 0 0 15px rgba(212, 175, 55, 0); }
+}
+
+/* Konvert ochilgandagi animatsiya */
+.envelope.open .wax-seal {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4) rotate(45deg);
+    pointer-events: none;
+}
+
+.envelope.open .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope.open .letter-preview {
+    transform: translateY(-115px);
+}
+
+.hint-text {
+    margin-top: 28px;
+    font-size: 0.9rem;
+    color: #d4af37;
+    letter-spacing: 1px;
+}
+
+/* --- ASOSIY TAKLIFNOMA KARTASI --- */
+.invitation-content {
+    display: flex;
+    justify-content: center;
+    padding: 40px 16px;
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.invitation-content.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.card {
+    max-width: 540px;
+    width: 100%;
+    background: #fdfbf7;
+    color: #1c2e26;
+    padding: 45px 30px;
+    border-radius: 16px;
+    text-align: center;
+    border: 2px solid #d4af37;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.subtitle {
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    color: #9e7b1c;
+    font-weight: 600;
+}
+
+.names {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.6rem;
+    color: #133b2e;
+    margin: 15px 0;
+    font-weight: 400;
+}
+
+.invite-text {
+    font-size: 0.98rem;
+    line-height: 1.7;
+    color: #4a5952;
+}
+
+.divider {
+    color: #d4af37;
+    font-size: 1.5rem;
+    margin: 22px 0;
+}
+
+.details {
+    display: flex;
+    justify-content: space-around;
+    border-top: 1px solid rgba(212, 175, 55, 0.4);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+    padding: 16px 0;
+    margin-bottom: 24px;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.detail-item .label {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    color: #9e7b1c;
+}
+
+.detail-item .value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-top: 4px;
+}
+
+/* Taymer */
+.countdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 28px;
+}
+
+.time-box {
+    background: #133b2e;
+    color: #fdfbf7;
+    padding: 12px 6px;
+    border-radius: 10px;
+    border: 1px solid #d4af37;
+}
+
+.time-box span {
+    display: block;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #f3d06b;
+}
+
+.time-box small {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+}
+
+/* Manzil */
+.location h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    margin-bottom: 6px;
+}
+
+.location p {
+    font-size: 0.9rem;
+    color: #555;
+    margin-bottom: 14px;
+}
+
+.map-btn {
+    display: inline-block;
+    padding: 11px 24px;
+    background: #133b2e;
+    color: #f3d06b;
+    text-decoration: none;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: transform 0.2s, background 0.3s;
+}
+
+.map-btn:hover {
+    background: #1d5744;
+    transform: translateY(-2px);
+}
+
+/* --- TELEFONDAN TAHRIRLASH TUGMASI VA OYNASI --- */
+.edit-toggle-btn {
+    margin-top: 28px;
+    background: transparent;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    color: #888;
+    font-size: 0.75rem;
+    padding: 6px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.edit-toggle-btn:hover {
+    color: #133b2e;
+    border-color: #d4af37;
+}
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-box {
+    background: #fdfbf7;
+    color: #1c2e26;
+    width: 100%;
+    max-width: 420px;
+    padding: 24px;
+    border-radius: 16px;
+    border: 2px solid #d4af37;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    text-align: left;
+}
+
+.modal-box h3 {
+    font-family: 'Playfair Display', serif;
+    color: #133b2e;
+    margin-bottom: 6px;
+}
+
+.modal-desc {
+    font-size: 0.85rem;
+    color: #555;
+    margin-bottom: 16px;
+}
+
+.modal-box label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-top: 10px;
+    margin-bottom: 4px;
+    color: #133b2e;
+}
+
+.modal-box input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-family: inherit;
+}
+
+.modal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.save-btn {
+    padding: 12px;
+    background: #133b2e;
+    color: #f3d06b;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+.cancel-btn {
+    padding: 10px;
+    background: #e5e5e5;
+    color: #333;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.copy-status {
+    margin-top: 10px;
+    font-size: 0.85rem;
+    color: #133b2e;
+    font-weight: 600;
+    text-align: center;
+}
